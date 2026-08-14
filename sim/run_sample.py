@@ -53,6 +53,10 @@ def patch_filesystem(repo_root):
 
     def resolve(path):
         if isinstance(path, str) and path.startswith("/"):
+            # On Linux/WSL the sample path itself is absolute. Only translate
+            # CircuitPython drive paths that do not already point into repo.
+            if os.path.commonpath((repo_root, os.path.abspath(path))) == repo_root:
+                return path
             return os.path.join(repo_root, path.lstrip("/"))
         return path
 
