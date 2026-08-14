@@ -24,8 +24,8 @@ Long names auto-scale down so they still fit the display.
 #   Edit these two strings, save the file, and the display and
 #   LEDs will update automatically. Uppercase looks best.
 # ==============================================================
-FIRST_NAME = "HELLO"
-LAST_NAME  = "WORLD"
+FIRST_NAME = "SETH"
+LAST_NAME  = "SPEARMAN"
 # ==============================================================
 
 
