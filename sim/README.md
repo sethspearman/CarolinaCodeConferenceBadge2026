@@ -10,7 +10,7 @@ scripts run on top of, unchanged.
 Two front ends share the same idea, different renderers:
 
 - **`run_gui.py`** -- a real window styled to look like the badge
-  (`img/Badge Concept - Green.png`), with a live LCD patch, glowing
+  (`img/Badge Top Down - Green.png`), with a live LCD patch, glowing
   NeoPixels, and clickable buttons. Start here.
 - **`run_sample.py`** -- a plain-terminal fallback (2 lines of colored
   ANSI text: LEDs + screen). Useful if pygame isn't installed, or your
@@ -28,7 +28,7 @@ written) against every sample in the repo as of 2026-08-13:
 | DVDBounce    | Full                                                                 |
 | WiFiScanner  | Runs; no real networks found (simulator has no radio) -- shows the sample's own "no networks found" state |
 | Weather      | Runs; no real WiFi -- shows the sample's own real "WIFI ERROR / press BOOT to retry" screen |
-| CCCLogo      | Runs; the logo bitmap itself doesn't render but nothing crashes    |
+| CCCLogo      | Full -- real logo bitmap, backlight animation, and LED bounce       |
 
 ## GUI mode (recommended)
 
@@ -73,9 +73,8 @@ interpreting them.
   that always fail to connect, so Weather and WiFiScanner show their own
   built-in "no connection" states rather than real data.
 - **The badge artwork itself isn't pixel-perfect.** The background is a
-  3D concept render (`img/Badge Concept - Green.png`), not a flat/top-down
-  photo, so the screen overlay's position/rotation is a hand-tuned
-  approximation, not a true perspective match.
+  generated top-down concept render (`img/Badge Top Down - Green.png`),
+  rather than a photograph of the final production board.
 - **Precise text metrics (terminal mode only).** `run_sample.py`'s
   `Label.bounding_box` is a fixed 6x14px/glyph approximation; GUI mode
   uses real font metrics instead, so it's more accurate.

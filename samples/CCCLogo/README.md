@@ -14,7 +14,7 @@ None — it just runs. Reset the board to restart the animation from the fade-in
 
 ## Code design
 
-- **BMP loaded once at startup** — `adafruit_imageload` reads `/img/CarolinaCodeConference.bmp` (128×128 8-bit indexed) and shares a `TileGrid` with a full-screen black background so the empty top/bottom bands are opaque rather than showing garbage from previous frames.
+- **BMP loaded once at startup** — `adafruit_imageload` reads `/img/CarolinaCodeConference Logo.bmp` (128×128 8-bit indexed) and shares a `TileGrid` with a full-screen black background so the empty top/bottom bands are opaque rather than showing garbage from previous frames.
 - **PWM backlight instead of a digital pin** — GPIO5 is opened with `pwmio.PWMOut` at 1 kHz so we can vary duty cycle between 0 and 65535 for smooth fades. A digital on/off would give an instant flash instead of the ramp.
 - **Three-state fade machine** — `FADE_IN → HOLD_BRIGHT → FADE_OUT → …` driven by `time.monotonic()` deltas rather than `time.sleep()`, so the LED animation keeps running smoothly during every phase of the backlight cycle.
 - **`display.refresh()` is called once at startup and never again** — the image is static, so there's no reason to burn cycles redrawing. All the visible motion is in the backlight PWM and the LED strip.

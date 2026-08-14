@@ -34,7 +34,7 @@ display = adafruit_st7735r.ST7735R(
 
 # Load BMP (128×128, 8-bit indexed); logical display is 128×160 portrait
 image, palette = adafruit_imageload.load(
-    "/img/CarolinaCodeConference.bmp",
+    "/img/CarolinaCodeConference Logo.bmp",
     bitmap=displayio.Bitmap,
     palette=displayio.Palette,
 )
