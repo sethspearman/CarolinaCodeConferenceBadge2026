@@ -11,6 +11,10 @@ boot_out.txt
 __pycache__/
 *.py[cod]
 
+# Desktop badge simulator's persisted "last selected sample" (sim/).
+sim/hw/_nvm.bin
+sim/hw_gui/_nvm.bin
+
 # Editor / OS scratch files that end up on the CIRCUITPY drive.
 *.tmp
 *.swp

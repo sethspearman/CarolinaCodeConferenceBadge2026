@@ -14,20 +14,20 @@ import pygame
 import _buttons
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-IMG_PATH = os.path.join(REPO_ROOT, "img", "Badge Concept - Green.png")
+IMG_PATH = os.path.join(REPO_ROOT, "img", "Badge Top Down - Green.png")
 
 WINDOW_W = 900
 
 # --- Layout (tune these against a screenshot) --------------------------
-LED_POS = [(300, 248), (503, 255), (720, 262), (938, 270), (1168, 285)]
+LED_POS = [(267, 270), (489, 270), (711, 270), (935, 270), (1164, 270)]
 LED_RADIUS = 20
 
-SCREEN_CENTER = (365, 500)
-SCREEN_SIZE = (245, 295)     # (width, height) before rotation
-SCREEN_ROTATION = -7         # degrees, pygame convention (CCW positive)
+SCREEN_CENTER = (374, 572)
+SCREEN_SIZE = (267, 340)
+SCREEN_ROTATION = 0
 
-BUTTON_POS = {"IO1": (1245, 440), "IO2": (1265, 605), "IO43": (1285, 770)}
-BUTTON_RADIUS = 38
+BUTTON_POS = {"IO1": (1219, 407), "IO2": (1219, 545), "IO43": (1219, 683)}
+BUTTON_RADIUS = 34
 
 _KEYMAP = None  # filled in lazily once pygame.key constants are available
 
@@ -109,6 +109,12 @@ def pump_events():
 
 def set_leds(colors):
     global _led_colors
+    # Several badge samples (notably CCCLogo) animate LEDs forever without
+    # ever reading a button.  Button reads also pump pygame events, but those
+    # samples would otherwise starve the Windows message queue and appear to
+    # hang.  NeoPixel.show() is their natural frame boundary, so service the
+    # window and cap the animation rate here.
+    pump_events()
     _led_colors = list(colors)
     _redraw()
 

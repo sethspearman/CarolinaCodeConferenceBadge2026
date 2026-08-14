@@ -49,7 +49,7 @@ public/
 │   └── SERIAL_CONSOLE.md     How to open the USB serial console for print().
 │
 ├── img/                      Shared images (BMPs loaded via adafruit_imageload).
-│   └── CarolinaCodeConference.bmp
+│   └── CarolinaCodeConference Logo.bmp
 │
 ├── lib/                      CircuitPython libraries the samples import.
 │   ├── adafruit_bitmap_font/
